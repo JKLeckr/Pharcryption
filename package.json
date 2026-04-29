@@ -1,6 +1,6 @@
 {
     "name": "pharcryption",
-    "version": "0.8.0_beta4-1",
+    "version": "0.8.1",
     "description": "A meta-game client of Pharcryption for Archipelago mutliworlds.",
     "scripts": {
         "start": "vite",
@@ -12,12 +12,12 @@
     "dependencies": {
         "archipelago.js": "^1.2.0",
         "normalize.css": "^8.0.1",
-        "solid-js": "^1.7.6"
+        "solid-js": "^1.9.12"
     },
     "devDependencies": {
-        "solid-devtools": "^0.27.3",
-        "typescript": "^5.1.3",
-        "vite": "^4.3.9",
-        "vite-plugin-solid": "^2.7.0"
+        "solid-devtools": "^0.27.9",
+        "typescript": "^5.9.3",
+        "vite": "^4.5.14",
+        "vite-plugin-solid": "^2.11.12"
     }
 }

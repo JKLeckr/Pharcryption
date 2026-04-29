@@ -15,7 +15,7 @@ export type PharcryptionSlotData = {
     "percentage": number;
     "timelimit": number;
     "item_costs": {
-        [block: string]: { 
+        [block: string]: {
             [location: string]: {
                 "id": number;
                 "player": number;
@@ -141,7 +141,7 @@ async function attemptLogin(address: string, username: string, password: string)
         } else if (packet.index === 0) {
             receivedInitialItems = true;
         }
-        
+
         console.log("ReceivedItems", packet);
         for (const item of packet.items) {
             switch (item.item) {
@@ -152,15 +152,15 @@ async function attemptLogin(address: string, username: string, password: string)
                 case 400_400_001: // 2 Pharcoins
                     PharcryptionState.state._func.addPharcoins(2);
                     break;
-                
+
                 case 400_400_002: // 3 Pharcoins
                     PharcryptionState.state._func.addPharcoins(3);
                     break;
-                
+
                 case 400_400_003: // 4 Pharcoins
                     PharcryptionState.state._func.addPharcoins(4);
                     break;
-                
+
                 case 400_400_004: // 5 Pharcoins
                     PharcryptionState.state._func.addPharcoins(5);
                     break;
@@ -250,11 +250,16 @@ async function attemptLogin(address: string, username: string, password: string)
             protocol,
             port,
             password,
+            version: {
+                major: 0,
+                minor: 5,
+                build: 0,
+            },
         });
 
         // Subscribe to game state updates.
-        client.send({ 
-            cmd: "SetNotify", 
+        client.send({
+            cmd: "SetNotify",
             keys: [
                 "Pharcryption__Decrypted",
                 "Pharcryption__SpentPharcoins",
@@ -292,7 +297,7 @@ async function attemptLogin(address: string, username: string, password: string)
                     itemDataTable[Number.parseInt(blockIndex)] = {};
                     for (const locationIndex in client.data.slotData.item_costs[blockIndex]) {
                         const location = client.data.slotData.item_costs[blockIndex][locationIndex];
-        
+
                         itemDataTable[Number.parseInt(blockIndex)][Number.parseInt(locationIndex)] = {
                             name: client.items.name(location.player, location.id),
                             game: client.players.game(location.player),
@@ -306,13 +311,13 @@ async function attemptLogin(address: string, username: string, password: string)
                                         return true;
                                     }
                                 }
-    
+
                                 return false;
                             })(),
                         };
                     }
                 }
-    
+
                 return itemDataTable;
             });
 

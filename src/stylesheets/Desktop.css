@@ -120,7 +120,8 @@
 
 #current_time {
     text-align: right;
-    width: 64px;
+    min-width: 72px;
+    white-space: nowrap;
 }
 
 #background {

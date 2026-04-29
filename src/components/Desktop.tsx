@@ -1,4 +1,4 @@
-import { createSignal, type Component, Show } from "solid-js";
+import { createSignal, type Component, onCleanup, Show } from "solid-js";
 
 import PharcryptionState from "../PharcryptionState";
 import { GamePhase } from "../enums/GamePhase";
@@ -23,25 +23,19 @@ const Desktop: Component = () => {
     const [showItemDecryptor, setShowItemDecryptor] = createSignal(false);
     const [showAPMessenger, setShowAPMessenger] = createSignal(false);
     const [showStartApp, setShowStartApp] = createSignal(false);
+    const [now, setNow] = createSignal(new Date());
 
     const clickSound = new Audio(click);
     clickSound.volume = 0.2;
 
-    setInterval(() => {
-        const currentTimeElement = document.querySelector("#current_time") as HTMLElement;
-        const now = new Date();
-        currentTimeElement.innerText = 
-            `${now.getHours().toString().padStart(2, "0")}:` +
-            `${now.getMinutes().toString().padStart(2, "0")}:` +
-            `${now.getSeconds().toString().padStart(2, "0")}\n` +
-            `${now.getDate().toString().padStart(2, "0")}/` +
-            `${(now.getMonth() + 1).toString().padStart(2, "0")}/` +
-            `${now.getFullYear()}`;
-    }, 1000);
+    const timeFmt = new Intl.DateTimeFormat(undefined, { timeStyle: "medium" });
+    const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: "short" });
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    onCleanup(() => window.clearInterval(timer));
 
     return (
-        <div 
-            class="Desktop" 
+        <div
+            class="Desktop"
             hidden={
                 PharcryptionState.state.phase() === GamePhase.DISCONNECTED || (
                     PharcryptionState.state.phase() !== GamePhase.DISCONNECTED && !PharcryptionState.state.ready()
@@ -56,11 +50,11 @@ const Desktop: Component = () => {
             </Show>
 
             <div>
-                <Icon 
-                    icon={ohno} 
-                    title="NotAVirus.exe" 
-                    x={100} 
-                    y={0} 
+                <Icon
+                    icon={ohno}
+                    title="NotAVirus.exe"
+                    x={100}
+                    y={0}
                     onclick={() => {
                         setShowStartApp(true);
                         clickSound.play();
@@ -73,11 +67,11 @@ const Desktop: Component = () => {
                     }}
                     hidden={PharcryptionState.state.phase() !== GamePhase.PRE_GAME}
                 />
-                <Icon 
-                    icon={apmessenger} 
-                    title="APMessenger" 
-                    x={0} 
-                    y={0} 
+                <Icon
+                    icon={apmessenger}
+                    title="APMessenger"
+                    x={0}
+                    y={0}
                     onclick={() => {
                         setShowAPMessenger(true);
                         clickSound.play();
@@ -90,11 +84,11 @@ const Desktop: Component = () => {
                     }}
                     hidden={false}
                 />
-                <Icon 
-                    icon={lock} 
-                    title="Pharcryptor.exe" 
-                    x={0.5} 
-                    y={100} 
+                <Icon
+                    icon={lock}
+                    title="Pharcryptor.exe"
+                    x={0.5}
+                    y={100}
                     onclick={() => {
                         setShowPharcryptor(true);
                         clickSound.play();
@@ -104,14 +98,14 @@ const Desktop: Component = () => {
                         console.log(apMessengerWindowElement);
                         incrementTopZIndex();
                         apMessengerWindowElement.style.zIndex = topZIndex().toString();
-                    }} 
+                    }}
                     hidden={PharcryptionState.state.phase() !== GamePhase.IN_PROGRESS && PharcryptionState.state.phase() !== GamePhase.POST_GAME}
                 />
-                <Icon 
-                    icon={fileunlocker} 
-                    title="ItemDecryptor.exe" 
-                    x={0} 
-                    y={200} 
+                <Icon
+                    icon={fileunlocker}
+                    title="ItemDecryptor.exe"
+                    x={0}
+                    y={200}
                     onclick={() => {
                         setShowItemDecryptor(true);
                         clickSound.play();
@@ -121,7 +115,7 @@ const Desktop: Component = () => {
                         console.log(apMessengerWindowElement);
                         incrementTopZIndex();
                         apMessengerWindowElement.style.zIndex = topZIndex().toString();
-                    }} 
+                    }}
                     hidden={
                         PharcryptionState.state.phase() !== GamePhase.IN_PROGRESS && PharcryptionState.state.phase() !== GamePhase.POST_GAME
                     }
@@ -150,7 +144,7 @@ const Desktop: Component = () => {
                 <div class="Desktop__taskbar__applications">
                     <div class="active" hidden={!showAPMessenger()} onclick={(e) => {
                         clickSound.play();
-                        
+
                         // Make window on top.
                         const apMessengerWindowElement = document.querySelector(".APMessengerWindow")?.parentElement?.parentElement as HTMLElement;
                         console.log(apMessengerWindowElement);
@@ -162,7 +156,7 @@ const Desktop: Component = () => {
                     </div>
                     <div class="active" hidden={!showPharcryptor()} onclick={(e) => {
                         clickSound.play();
-                        
+
                         // Make window on top.
                         const apMessengerWindowElement = document.querySelector(".PharcryptionWindow")?.parentElement?.parentElement as HTMLElement;
                         console.log(apMessengerWindowElement);
@@ -174,7 +168,7 @@ const Desktop: Component = () => {
                     </div>
                     <div class="active" hidden={!showItemDecryptor()} onclick={(e) => {
                         clickSound.play();
-                        
+
                         // Make window on top.
                         const apMessengerWindowElement = document.querySelector(".ItemDecryptorWindow")?.parentElement?.parentElement as HTMLElement;
                         console.log(apMessengerWindowElement);
@@ -189,7 +183,10 @@ const Desktop: Component = () => {
                     <div id="pharcoin_icon">
                         <span id="pharcoin_amount">{PharcryptionState.state.pharcoins() - PharcryptionState.state.spentPharcoins()}</span>
                     </div>
-                    <span id="current_time">--:--:--<br />DD/MM/YYYY</span>
+                    <span id="current_time">
+                        {timeFmt.format(now())}<br />
+                        {dateFmt.format(now())}
+                    </span>
                 </div>
             </div>
         </div>

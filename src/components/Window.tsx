@@ -21,10 +21,15 @@ const Window: Component<WindowProps> = (props) => {
 
     return (
         <div
-            id={props.id} 
-            class="Window" 
+            id={props.id}
+            class="Window"
             hidden={props.hidden}
-            style={{ width: `${props.width}px`, height: !!props.height ? `${props.height}px` : "" }}
+            style={{
+                width: `${props.width}px`,
+                height: !!props.height ? `${props.height}px` : "",
+                left: "24px",
+                top: "24px",
+            }}
         >
             <div class="Window__title-bar">
                 <img src={props.icon} />
@@ -32,7 +37,7 @@ const Window: Component<WindowProps> = (props) => {
                 <Show when={props.onclose !== undefined} fallback={<div class="spacer"></div>}>
                     <button class="close-button" onclick={() => {
                         clickSound.play();
-                        
+
                         if (props.onclose !== undefined) {
                             props.onclose();
                         }
